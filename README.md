@@ -94,10 +94,15 @@ The traversal is one Cypher statement (`signpost/graph.py: TRAVERSE`):
 MATCH (t:Task {id: $task})-[:TARGETS]->(seed:Service)
 MATCH p = (seed)-[*1..3]-(n)
 WHERE NOT n:Task
+  AND all(x IN nodes(p) WHERE NOT x:Task)
 RETURN seed.id AS seed, n.id AS id, labels(n)[0] AS kind, properties(n) AS props,
        [x IN nodes(p) | x.id] AS node_ids,
        [r IN relationships(p) | [type(r), startNode(r).id, endNode(r).id]] AS rels
 ```
+
+(`all(x IN nodes(p) WHERE NOT x:Task)` keeps a path from routing through another team's
+ticket — a real bug in the first build, where "this decision → that task → my service" read
+as a justification.)
 
 Each returned path is scored in Python, path by path:
 
