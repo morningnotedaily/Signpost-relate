@@ -112,6 +112,50 @@ def cli_html() -> str:
 """
 
 
+MODEL = """
+<div style="width:100%; max-width:1300px">
+  <div class="mono" style="color:var(--accent); font-size:17px; letter-spacing:.2em; text-transform:uppercase">
+    How it decides
+  </div>
+  <h2 style="font-size:52px; margin:16px 0 34px; letter-spacing:-.02em">
+    Relevance is a path. So is staleness.
+  </h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:46px">
+    <div style="font-size:25px; line-height:1.55; color:#cdd8e5">
+      <div style="margin-bottom:18px"><span class="mono" style="color:#7ee787">1</span>
+        Walk from the task to the service it targets.</div>
+      <div style="margin-bottom:18px"><span class="mono" style="color:#7ee787">2</span>
+        Multiply each hop by what the edge means: <span class="mono" style="font-size:21px">ABOUT 0.95 · AFFECTED 0.90 · DOCUMENTS 0.88</span></div>
+      <div style="margin-bottom:18px"><span class="mono" style="color:#7ee787">3</span>
+        A superseded decision is worth <span class="mono" style="color:#ff9f66">×0.06</span> — its successor wins the slot.</div>
+      <div><span class="mono" style="color:#7ee787">4</span>
+        Keep the best path per node, pack it under the token budget.</div>
+    </div>
+    <div style="border:1px solid #2d3846; border-radius:14px; padding:26px 24px; background:#0d1218">
+      <div class="mono" style="font-size:13px; color:#6c7787; letter-spacing:.14em; text-transform:uppercase; margin-bottom:18px">the walk for T-101</div>
+      <div class="mono" style="font-size:18px; line-height:2.2">
+        <span style="color:#ff7ab2">T-101</span>
+        <span style="color:#3d4a5a">--TARGETS--&gt;</span>
+        <span style="color:#4fd6d0">checkout-api</span><br/>
+        <span style="color:#4fd6d0; padding-left:20px">checkout-api</span>
+        <span style="color:#3d4a5a">&lt;--ABOUT--</span>
+        <span style="color:#ff6b6b; text-decoration:line-through">ADR-014</span>
+        <span style="font-family:Liberation Sans; font-size:15px; color:#ff6b6b">superseded</span><br/>
+        <span style="color:#ff6b6b; padding-left:20px; text-decoration:line-through">ADR-014</span>
+        <span style="color:#3d4a5a">&lt;--SUPERSEDES--</span>
+        <span style="color:#62a8ff">ADR-031</span>
+        <span style="font-family:Liberation Sans; font-size:15px; color:#7ee787">in the pack</span>
+      </div>
+      <div style="margin-top:22px; padding-top:18px; border-top:1px solid #1e2733; font-size:19px; color:#8b97a6">
+        The agent gets <span style="color:#e8eef6">ADR-031</span> and is told that
+        <span style="color:#e8eef6">ADR-014</span> was replaced — instead of the other way round.
+      </div>
+    </div>
+  </div>
+</div>
+"""
+
+
 def build(name: str, body: str) -> None:
     page_html = f"<html><head><meta charset='utf-8'><style>{BASE}</style></head><body>{body}</body></html>"
     with sync_playwright() as p:
@@ -128,6 +172,7 @@ def build(name: str, body: str) -> None:
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "video"), exist_ok=True)
     build("intro.png", INTRO)
+    build("model.png", MODEL)
     build("cli.png", cli_html())
     build("outro.png", OUTRO)
     sys.exit(0)

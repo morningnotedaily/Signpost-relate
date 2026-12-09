@@ -83,10 +83,10 @@ def main() -> int:
                 device_scale_factor=1,
             )
             try:
+                started = time.time()
                 page = context.new_page()
                 page.add_init_script(CURSOR)
                 page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
-                started = time.time()
                 page.wait_for_timeout(400)
                 mark("loaded")
 
@@ -100,40 +100,40 @@ def main() -> int:
                     return x, y
 
                 page.mouse.move(640, 300)
-                page.wait_for_timeout(3000)
                 mark("overview")
+                page.wait_for_timeout(3000)
 
                 # hover an incident: its path lights up in the graph
                 move_to('.item[data-id="INC-108"]')
+                mark("hover")
                 page.wait_for_timeout(2200)
-                mark("hover-incident")
 
                 # the current decision
                 move_to('.item[data-id="ADR-031"]')
                 page.wait_for_timeout(300)
                 page.mouse.down()
                 page.mouse.up()
+                mark("decision")
                 page.wait_for_timeout(3000)
-                mark("clicked-decision")
 
                 # graph node hover: detail panel
                 x, y = center("#graph")
                 page.mouse.move(x + 90, y - 40, steps=14)
+                mark("graph")
                 page.wait_for_timeout(2000)
-                mark("graph-hover")
 
                 # the keyword comparison
                 move_to("#compare")
                 page.wait_for_timeout(250)
                 page.mouse.down()
                 page.mouse.up()
+                mark("compare")
                 page.wait_for_timeout(6000)
-                mark("compare-open")
                 move_to("#closemodal")
                 page.mouse.down()
                 page.mouse.up()
-                page.wait_for_timeout(900)
                 mark("compare-closed")
+                page.wait_for_timeout(900)
 
                 # budget: drag the slider down, then up
                 box = page.locator("#budget").bounding_box()
@@ -144,39 +144,39 @@ def main() -> int:
                 page.mouse.down()
                 page.mouse.move(box["x"] + box["width"] * 0.06, sy, steps=12)
                 page.mouse.up()
+                mark("tight")
                 page.wait_for_timeout(2800)
-                mark("budget-tight")
                 page.mouse.move(box["x"] + box["width"] * 0.06, sy, steps=4)
                 page.mouse.down()
                 page.mouse.move(box["x"] + box["width"] * 0.42, sy, steps=14)
                 page.mouse.up()
+                mark("restored")
                 page.wait_for_timeout(2500)
-                mark("budget-restored")
 
                 # a second task
                 move_to('.task[data-id="T-105"]')
                 page.wait_for_timeout(250)
                 page.mouse.down()
                 page.mouse.up()
+                mark("task105")
                 page.wait_for_timeout(3000)
-                mark("task-105")
                 move_to('.item[data-id="ADR-052"]')
                 page.wait_for_timeout(300)
                 page.mouse.down()
                 page.mouse.up()
+                mark("adr052")
                 page.wait_for_timeout(3000)
-                mark("decision-052")
 
                 # and a third, to show it is general
                 move_to('.task[data-id="T-106"]')
                 page.wait_for_timeout(250)
                 page.mouse.down()
                 page.mouse.up()
+                mark("task106")
                 page.wait_for_timeout(3000)
-                mark("task-106")
                 page.mouse.move(820, 520, steps=16)
-                page.wait_for_timeout(1600)
                 mark("end")
+                page.wait_for_timeout(1600)
             finally:
                 context.close()
                 browser.close()
@@ -184,6 +184,9 @@ def main() -> int:
         server.terminate()
         server.wait(timeout=5)
 
+    import json
+    with open(os.path.join(ROOT, "video", "marks.json"), "w") as fh:
+        json.dump(marks, fh)
     print("marks:", marks)
     return 0
 

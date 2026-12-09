@@ -1,0 +1,76 @@
+
+  T-101  Fix duplicate charges on checkout retries
+  targets: payments-worker, checkout-api   budget: 522/900 tokens
+
+   1. Duplicate charges after a client retry storm
+      Incident · 2026-02-20   score 0.84   1 hop(s)
+      A web client regenerated its idempotency key on every retry during a PSP slowdown; 412 customers were charged twice. Refunds were issued manually over three days.
+      why: Duplicate charges after a client retry storm --AFFECTED--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+   2. Duplicate charges again, this time with an empty key
+      Incident · 2026-05-28   score 0.69   1 hop(s)
+      A mobile SDK sent retries without the Idempotency-Key header. checkout-api accepted them and created parallel charges. The postmortem concluded the key cannot be trusted to the client at all.
+      why: Duplicate charges again, this time with an empty key --AFFECTED--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+   3. Postmortem: duplicate charges (INC-117)
+      Doc · 2026-06-01   score 0.55   1 hop(s)   [cites-superseded]
+      Timeline of the second duplicate-charge incident, why the client-key approach failed twice, and the server-side key that replaced it.
+      why: Postmortem: duplicate charges (INC-117) --DOCUMENTS--> checkout-api <--TARGETS-- Fix duplicate charges on checkout retries
+
+   4. Merge refunds into payments-worker
+      Decision · accepted · 2026-03-05   score 0.49   1 hop(s)
+      refunds-service is deprecated. Refund work moves into payments-worker so charges and refunds share one state machine and one ledger writer.
+      why: Merge refunds into payments-worker --ABOUT--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+   5. Derive idempotency keys server-side
+      Decision · accepted · 2026-06-02   score 0.45   1 hop(s)
+      checkout-api derives the key from merchant, cart fingerprint and a 24-hour window, and ignores any client-supplied header. The same cart retried inside the window resolves to the same charge.
+      why: Derive idempotency keys server-side --ABOUT--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+   6. Refund paid twice for a merged merchant
+      Incident · 2026-08-27   score 0.45   1 hop(s)
+      A merchant merge left two refund records for the same charge; payments-worker and the legacy refunds-service each paid one out.
+      why: Refund paid twice for a merged merchant --AFFECTED--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+   7. Charge asynchronously through event-bus
+      Decision · accepted · 2026-03-11   score 0.39   1 hop(s)
+      checkout-api emits charge.requested and returns 202; payments-worker performs the PSP call and emits charge.settled. Clients poll or receive a webhook for the final result.
+      why: Charge asynchronously through event-bus --ABOUT--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+   8. Idempotency keys, end to end
+      Doc · 2026-11-22   score 0.38   1 hop(s)
+      Where the key is derived, which fields go into the cart fingerprint, how long the dedupe window lasts, and what a retry returns while the first charge is still in flight.
+      why: Idempotency keys, end to end --DOCUMENTS--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+   9. Single-write ledger with replay backfill
+      Decision · accepted · 2026-08-19   score 0.34   1 hop(s)
+      The ledger has exactly one writer (payments-worker). Historical rows are backfilled by replaying event-bus into a shadow table and swapping it in.
+      why: Single-write ledger with replay backfill --ABOUT--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+  10. Onboarding: follow the money
+      Doc · 2026-10-02   score 0.32   1 hop(s)
+      A walkthrough of the money path for new engineers: a click on checkout becomes an event, a PSP call, a ledger row and a webhook, in that order.
+      why: Onboarding: follow the money --DOCUMENTS--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+  11. Payments runbook
+      Doc · 2026-11-20   score 0.32   1 hop(s)
+      How to read a charge failure, where the idempotency key comes from, how to replay a stuck charge and how to reconcile the ledger before escalating.
+      why: Payments runbook --DOCUMENTS--> payments-worker <--TARGETS-- Fix duplicate charges on checkout retries
+
+  owners to ask:
+    - Aria Chen (Payments lead) owns payments-worker, checkout-api
+    - Diego Ramos (Payments engineer) owns payments-worker
+    - Lena Fischer (Payments engineer) owns checkout-api
+
+  superseded, do not follow:
+    - ADR-014 Client-generated idempotency keys -> ADR-031 Derive idempotency keys server-side
+    - ADR-012 Charge synchronously inside checkout-api -> ADR-021 Charge asynchronously through event-bus
+    - ADR-004 Give refunds their own service -> ADR-019 Merge refunds into payments-worker
+    - ADR-042 Cache prices per price-list version with no expiry -> ADR-048 Price cache keyed by version with event invalidation
+    - ADR-030 Cache prices for 10 minutes per price list -> ADR-042 Cache prices per price-list version with no expiry
+
+  stale documentation:
+    - Postmortem: duplicate charges (INC-117) still cites ADR-014
+
+  (149.8 ms, 62 candidate nodes)
+

@@ -1,6 +1,6 @@
 # YouTube upload — Signpost demo
 
-**File:** `work/relate-hackathon/video/signpost-demo.mp4` (58 s, 1600×1000, 4.2 MB, silent)
+**File:** `work/relate-hackathon/video/signpost-demo.mp4` (70 s, 1600×1000, 4.0 MB, silent)
 
 **Title**
 
@@ -26,12 +26,14 @@ decision are flagged.
 Everything runs locally: relate 1.6.0 embedded in Python, one .rl file, plain Cypher, no
 LLM call, no API keys, no network.
 
-0:00 one task, four years of decisions behind it
-0:06 the pack, and the path behind every item
-0:12 keyword search still returns the dead decisions
-0:19 the pack is a token budget
+0:00 intro
+0:05 the pack for one task
+0:10 keyword search still returns the dead decisions
+0:20 the pack is a token budget
 0:27 another task, same engine
-0:44 the same pack on stdout
+0:45 how it decides
+0:55 the same pack on stdout
+1:03 run it
 
 Code: https://github.com/morningnotedaily/Signpost-relate
 Built with relate by Neo4j (relatedb.ai), Python, vanilla JS.
