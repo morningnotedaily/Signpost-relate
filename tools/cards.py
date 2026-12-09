@@ -43,12 +43,12 @@ OUTRO = """
   <div class="mono" style="color:var(--accent); font-size:17px; letter-spacing:.2em; text-transform:uppercase">
     Run it
   </div>
-  <pre class="mono" style="font-size:25px; line-height:1.75; margin:26px 0 0; color:#d7e2ee">git clone https://github.com/morningnotedaily/signpost-relate
+  <pre class="mono" style="font-size:25px; line-height:1.75; margin:26px 0 0; color:#d7e2ee">git clone https://github.com/morningnotedaily/Signpost-relate
 cd signpost-relate &amp;&amp; pip install -r requirements.txt
 python -m signpost.cli context T-101
 python -m signpost.cli serve</pre>
   <div style="margin-top:56px; display:flex; gap:26px; align-items:center; font-size:22px; color:var(--muted)">
-    <span class="mono">github.com/morningnotedaily/signpost-relate</span>
+    <span class="mono">github.com/morningnotedaily/Signpost-relate</span>
     <span>·</span><span>MIT</span><span>·</span><span>relate 1.6.0</span>
   </div>
 </div>

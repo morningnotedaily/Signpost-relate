@@ -139,7 +139,7 @@ Three graph facts are reported separately instead of ranked:
 Prerequisites: Python 3.9+, `pip`.
 
 ```bash
-git clone https://github.com/morningnotedaily/signpost-relate.git
+git clone https://github.com/morningnotedaily/Signpost-relate.git
 cd signpost-relate
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # relate-db==1.6.0, nothing else
