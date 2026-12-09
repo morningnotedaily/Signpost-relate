@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Signpost — the context graph for coding agents</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" class="mark" aria-hidden="true">
+      <circle cx="16" cy="16" r="4.2" fill="currentColor"/>
+      <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/>
+      <circle cx="16" cy="3" r="2.1" fill="currentColor"/>
+      <circle cx="28.4" cy="22.6" r="2.1" fill="currentColor" opacity=".7"/>
+      <circle cx="3.6" cy="22.6" r="2.1" fill="currentColor" opacity=".7"/>
+      <path d="M16 16 L16 3 M16 16 L28.4 22.6 M16 16 L3.6 22.6" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+    </svg>
+    <div>
+      <div class="wordmark">Signpost</div>
+      <div class="tagline">the context graph your agent reads before it changes code</div>
+    </div>
+  </div>
+  <div class="storeinfo" id="storeinfo">
+    <span class="dot"></span> relate <b id="relversion">1.6.0</b> ·
+    <b id="nodecount">–</b> nodes / <b id="edgecount">–</b> edges ·
+    single-file store
+  </div>
+</header>
+
+<main>
+  <aside class="rail">
+    <div class="railhead">
+      <span class="eyebrow">Task</span>
+      <span class="hint">pick the change</span>
+    </div>
+    <ul id="tasks" class="tasks"></ul>
+
+    <div class="budget">
+      <div class="budgetrow">
+        <span class="eyebrow">Prompt budget</span>
+        <span id="budgetval" class="mono">1200</span>
+      </div>
+      <input id="budget" type="range" min="300" max="2600" step="100" value="1200" />
+      <div class="hint">tokens the pack may spend</div>
+    </div>
+
+    <button id="compare" class="compare">Compare with keyword search</button>
+    <div class="railfoot">
+      <div class="hint">store</div>
+      <div class="mono small" id="storepath">data/signpost.rl</div>
+    </div>
+  </aside>
+
+  <section class="center">
+    <div class="packhead">
+      <div>
+        <span class="eyebrow">Context pack</span>
+        <h1 id="packtitle">–</h1>
+        <p id="packsub" class="sub">–</p>
+      </div>
+      <div class="meter">
+        <div class="metershell"><div class="meterfill" id="meterfill"></div></div>
+        <div class="meterlabel mono"><span id="usedtok">0</span> / <span id="budgettok">1200</span> tokens</div>
+      </div>
+    </div>
+
+    <div class="signals" id="signals"></div>
+    <ol class="items" id="items"></ol>
+    <div class="cutline" id="cutline" hidden></div>
+    <div class="empty" id="empty">Select a task.</div>
+  </section>
+
+  <section class="map">
+    <div class="maphead">
+      <span class="eyebrow">The walk</span>
+      <span class="hint" id="graphmeta"></span>
+    </div>
+    <svg id="graph" viewBox="0 0 430 480" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="detail" id="detail">
+      <div class="hint">Click a card or a node to trace its path.</div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <div class="sheethead">
+      <div>
+        <span class="eyebrow">What a similarity search would hand you</span>
+        <h2 id="kwtitle">–</h2>
+      </div>
+      <button id="closemodal" class="ghost">Close</button>
+    </div>
+    <p class="kwlead" id="kwlead"></p>
+    <ol class="kwlist" id="kwlist"></ol>
+    <p class="kwfoot">
+      Keyword ranking sees words, not history. It cannot tell that a decision was
+      superseded, that a doc describes a deprecated service, or that an incident wrote
+      the rule the doc is missing — the edges can.
+    </p>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

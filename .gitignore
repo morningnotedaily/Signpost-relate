@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.libs/
+probe*.rl
+shot-*.png
+video/*.webm
+.shots/
+video/build/
+video/raw/
+video/caps/
