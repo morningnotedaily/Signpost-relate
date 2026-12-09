@@ -9,3 +9,5 @@ video/*.webm
 video/build/
 video/raw/
 video/caps/
+video/marks.json
+video/cli.txt
